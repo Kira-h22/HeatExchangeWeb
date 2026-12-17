@@ -17,6 +17,62 @@ namespace HeatExchangeWeb.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.22");
 
+            modelBuilder.Entity("HeatExchangeWeb.Models.Calculation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("ApparatusDiameter")
+                        .HasColumnType("REAL");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("GasHeatCapacity")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("GasInitialTemperature")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("GasVelocity")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("LayerHeight")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("MaterialHeatCapacity")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("MaterialInitialTemperature")
+                        .HasColumnType("REAL");
+
+                    b.Property<double>("MaterialMassFlow")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("ParticleDiameter")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("ResultsJson")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("VolumetricHeatTransferCoefficient")
+                        .HasColumnType("REAL");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Calculations");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")

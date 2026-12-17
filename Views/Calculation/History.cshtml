@@ -1,0 +1,73 @@
+﻿@model IEnumerable<HeatExchangeWeb.Models.Calculation>
+
+@{
+    ViewData["Title"] = "История расчётов";
+}
+
+<div class="container mt-4">
+
+    <h2>История расчётов</h2>
+
+    <div class="table-responsive mt-4">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Название</th>
+                    <th>Дата создания</th>
+                    <th>Высота слоя, м</th>
+                    <th>Начальная температура материала, °C</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+
+                        <td>
+                            @item.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                        </td>
+
+                        <td>@item.LayerHeight</td>
+
+                        <td>@item.MaterialInitialTemperature</td>
+
+                        <td>
+                            <a asp-controller="Calculation"
+                               asp-action="Result"
+                               asp-route-id="@item.Id"
+                               class="btn btn-sm btn-primary">
+                                Открыть
+                            </a>
+
+                            <form asp-controller="Calculation"
+                                  asp-action="Delete"
+                                  asp-route-id="@item.Id"
+                                  method="post"
+                                  class="d-inline">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Удалить расчёт?')">
+                                    Удалить
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a asp-controller="Calculation"
+       asp-action="Index"
+       class="btn btn-primary">
+        Новый расчёт
+    </a>
+
+</div>

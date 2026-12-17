@@ -1,0 +1,176 @@
+﻿ @model HeatExchangeWeb.ViewModels.CalculationInputViewModel
+
+@{
+    ViewData["Title"] = "Расчёт теплообмена";
+}
+
+<div class="container mt-4">
+    <h2>Расчёт теплообмена в плотном продуваемом слое</h2>
+
+    <p class="text-muted">
+        Противоточное движение кускового материала и газа
+    </p>
+
+    <form asp-action="Calculate" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">
+                Название расчёта
+            </label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name"
+                  class="text-danger"></span>
+        </div>
+
+        <h4 class="mt-4">Геометрические параметры</h4>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="LayerHeight" class="form-label">
+                    Высота слоя, м
+                </label>
+                <input asp-for="LayerHeight"
+                       type="number" step="any"
+                       class="form-control" />
+                <span asp-validation-for="LayerHeight"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="ParticleDiameter" class="form-label">
+                    Диаметр куска материала, м
+                </label>
+                <input asp-for="ParticleDiameter"
+                       type="number" step="any"
+                       class="form-control" />
+                <span asp-validation-for="ParticleDiameter"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="ApparatusDiameter" class="form-label">
+                    Диаметр аппарата, м
+                </label>
+                <input asp-for="ApparatusDiameter"
+                       type="number" step="any"
+                       class="form-control" />
+                <span asp-validation-for="ApparatusDiameter"
+                      class="text-danger"></span>
+            </div>
+        </div>
+
+        <h4 class="mt-3">Температурные параметры</h4>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="MaterialInitialTemperature"
+                       class="form-label">
+                    Начальная температура материала, °C
+                </label>
+                <input asp-for="MaterialInitialTemperature"
+                       type="number" step="any"
+                       class="form-control" />
+                <span asp-validation-for="MaterialInitialTemperature"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="GasInitialTemperature"
+                       class="form-label">
+                    Начальная температура газа, °C
+                </label>
+                <input asp-for="GasInitialTemperature"
+                       type="number" step="any"
+                       class="form-control" />
+                <span asp-validation-for="GasInitialTemperature"
+                      class="text-danger"></span>
+            </div>
+        </div>
+
+        <h4 class="mt-3">Параметры потоков</h4>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="GasVelocity" class="form-label">
+                    Скорость газа, м/с
+                </label>
+                <input asp-for="GasVelocity"
+                       type="number" step="any"
+                       class="form-control" />
+                <span asp-validation-for="GasVelocity"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="GasHeatCapacity"
+                       class="form-label">
+                    Объёмная теплоёмкость
+
+
+газа,
+                    кДж/(м³·К)
+                </label>
+                <input asp-for="GasHeatCapacity"
+                       type="number" step="any"
+                       class="form-control" />
+                <span asp-validation-for="GasHeatCapacity"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="MaterialMassFlow"
+                       class="form-label">
+                    Расход материала, кг/с
+                </label>
+                <input asp-for="MaterialMassFlow"
+                       type="number" step="any"
+                       class="form-control" />
+                <span asp-validation-for="MaterialMassFlow"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="MaterialHeatCapacity"
+                       class="form-label">
+                    Теплоёмкость материала,
+                    кДж/(кг·К)
+                </label>
+                <input asp-for="MaterialHeatCapacity"
+                       type="number" step="any"
+                       class="form-control" />
+                <span asp-validation-for="MaterialHeatCapacity"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label asp-for="VolumetricHeatTransferCoefficient"
+                       class="form-label">
+                    Объёмный коэффициент теплоотдачи,
+                    Вт/(м³·К)
+                </label>
+                <input asp-for="VolumetricHeatTransferCoefficient"
+                       type="number" step="any"
+                       class="form-control" />
+                <span asp-validation-for="VolumetricHeatTransferCoefficient"
+                      class="text-danger"></span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg mt-3">
+            Выполнить расчёт
+        </button>
+
+        <a asp-action="History"
+           class="btn btn-outline-secondary btn-lg mt-3">
+            История расчётов
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

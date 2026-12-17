@@ -1,0 +1,155 @@
+﻿@model HeatExchangeWeb.ViewModels.CalculationResultViewModel
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Результаты расчёта";
+
+    var labels = Model.Points.Select(x => x.Height).ToArray();
+    var material = Model.Points.Select(x => x.MaterialTemperature).ToArray();
+    var gas = Model.Points.Select(x => x.GasTemperature).ToArray();
+    var difference = Model.Points.Select(x => x.TemperatureDifference).ToArray();
+
+    var jsonOptions = new JsonSerializerOptions
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+    };
+}
+
+<div class="container mt-4">
+    <h2>Результаты расчёта</h2>
+
+    <h5>@Model.Calculation.Name</h5>
+
+    <p class="text-muted">
+        Дата расчёта:
+        @Model.Calculation.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+    </p>
+
+    <h4 class="mt-4">Таблица температурного поля</h4>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Высота слоя, м</th>
+                    <th>Относительная высота Y</th>
+                    <th>Температура материала, °C</th>
+                    <th>Температура газа, °C</th>
+                    <th>Разность температур, °C</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var point in Model.Points)
+                {
+                    <tr>
+                        <td>@point.Height.ToString("F2")</td>
+                        <td>@point.RelativeHeight.ToString("F2")</td>
+                        <td>@point.MaterialTemperature.ToString("F2")</td>
+                        <td>@point.GasTemperature.ToString("F2")</td>
+                        <td>@point.TemperatureDifference.ToString("F2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <h4 class="mt-5">Изменение температур по высоте слоя</h4>
+
+    <div class="card p-3 mb-4">
+        <canvas id="temperatureChart"></canvas>
+    </div>
+
+    <h4 class="mt-4">Разность температур</h4>
+
+    <div class="card p-3 mb-4">
+        <canvas id="differenceChart"></canvas>
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-primary">
+        Новый расчёт
+    </a>
+
+    <a asp-action="History"
+       class="btn btn-outline-secondary">
+        История расчётов
+    </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const labels = @Html.Raw(JsonSerializer.Serialize(labels, jsonOptions));
+    const material = @Html.Raw(JsonSerializer.Serialize(material, jsonOptions));
+    const gas = @Html.Raw(JsonSerializer.Serialize(gas, jsonOptions));
+    const difference = @Html.Raw(JsonSerializer.Serialize(difference, jsonOptions));
+
+    new Chart(document.getElementById('temperatureChart'), {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Температура материала, °C',
+                    data: material,
+                    tension: 0.2
+                },
+                {
+                    label: 'Температура газа, °C',
+                    data: gas,
+                    tension: 0.2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Высота слоя, м'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Температура, °C'
+                    }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('differenceChart'), {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Разность температур, °C',
+                    data: difference,
+                    tension: 0.2
+                }
+
+
+]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Высота слоя, м'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Разность температур, °C'
+                    }
+                }
+            }
+        }
+    });
+</script>
