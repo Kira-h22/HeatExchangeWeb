@@ -54,7 +54,7 @@ app.UseAuthorization();
 // Маршрутизация MVC
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}"
+    pattern: "{controller=Calculation}/{action=Index}/{id?}"
 );
 
 // Маршрутизация страниц Identity
